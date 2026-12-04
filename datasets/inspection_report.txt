@@ -1,0 +1,5 @@
+Data rows: 8
+Data columns: 4
+Empty rows: 2
+Duplicates: 1
+End of report
