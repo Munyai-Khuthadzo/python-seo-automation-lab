@@ -33,7 +33,7 @@ Install the required packages first (this installs pandas):
 ```
 pip install -r requirements.txt
 ```
-Then, from the project folder with the virtual environment active:`
+Then, from the project folder with the virtual environment active:
 ```
 python 02-data-cleaning/tool_02_keyword_cleaner.py
 ```
