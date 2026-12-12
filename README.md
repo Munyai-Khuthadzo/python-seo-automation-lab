@@ -62,3 +62,43 @@ Clean file saved successfully at: datasets/clean_keywords.csv
 
 ### Known limit
 When duplicate keywords have different search volumes, the tool keeps only the first row and drops the others. The volumes are not added together, so the dropped volume is missing from the clean file. The original file is not changed.
+
+## Tool 03: SEO Dataset Merger
+A Python tool that combines a crawl export, a Search Console export and a GA4 export into one table. Because tools write URLs differently (for example `/blog` and `/blog/`), it first builds a normalised `url_key` column and joins the files on that, keeping the original `url` column untouched. It reports how many pages are missing from Search Console and from GA4, and saves the combined table as a CSV file.
+
+### How to run
+
+Install the required packages first (this installs pandas):
+
+```
+pip install -r requirements.txt
+```
+
+Then, from the project folder with the virtual environment active:
+
+```
+python 02-data-cleaning/tool_03_dataset_merger.py
+```
+
+The tool reads `datasets/sample_crawl.csv`, `datasets/sample_gsc.csv` and `datasets/sample_ga4.csv`, and writes the combined table to `datasets/merged_dataset.csv`.
+
+### Example output
+```
+Merged 3 files results:
+         url  status_code     title    url_key  clicks  impressions  sessions  conversions
+0          /          200      Home          /   120.0       2400.0     100.0          5.0
+1     /about          200  About Us     /about    45.0        900.0      40.0          1.0
+2      /blog          200      Blog      /blog   300.0       7200.0     260.0          9.0
+3  /services          200  Services  /services    60.0       1500.0      55.0          4.0
+4  /old-page          404  Old Page  /old-page     NaN          NaN       NaN          NaN
+5   /pricing          301   Pricing   /pricing     NaN          NaN      30.0          3.0
+
+Reportings:
+Pages missing on GSC: 2
+Pages missing on GA4: 1
+File successfully saved at datasets/merged_dataset.csv
+```
+
+### Known limit
+
+The tool only normalises one difference between URLs, the trailing slash. Other differences, such as capital letters, extra spaces, `http` versus `https`, `www` or query strings like `?page=2`, are not handled, so the same page written differently in two files would still fail to match and show as missing.
