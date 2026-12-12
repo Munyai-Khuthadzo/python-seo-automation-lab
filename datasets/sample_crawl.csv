@@ -1,0 +1,7 @@
+url,status_code,title
+/,200,Home
+/about,200,About Us
+/blog,200,Blog
+/services,200,Services
+/old-page,404,Old Page
+/pricing,301,Pricing
