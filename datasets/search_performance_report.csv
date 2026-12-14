@@ -1,0 +1,7 @@
+url,clicks_prev,impressions_prev,position_prev,ctr_prev,clicks_curr,impressions_curr,position_curr,ctr_curr,clicks_change,clicks_change_pct,high_impr_low_ctr,lost_20pct_clicks
+/,150,3000,3.2,5.0,120,2400,3.5,5.0,-30,-20.0,False,True
+/about,60,1200,5.1,5.0,45,900,5.3,5.0,-15,-25.0,False,True
+/blog,320,7000,2.8,4.57,300,7200,2.9,4.17,-20,-6.25,False,False
+/services,90,2500,6.4,3.6,60,1500,7.0,4.0,-30,-33.33,False,True
+/pricing,40,3500,9.8,1.14,30,4200,10.4,0.71,-10,-25.0,True,True
+/contact,25,600,7.5,4.17,25,620,7.4,4.03,0,0.0,False,False
