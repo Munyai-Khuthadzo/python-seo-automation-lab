@@ -102,3 +102,46 @@ File successfully saved at datasets/merged_dataset.csv
 ### Known limit
 
 The tool only normalises one difference between URLs, the trailing slash. Other differences, such as capital letters, extra spaces, `http` versus `https`, `www` or query strings like `?page=2`, are not handled, so the same page written differently in two files would still fail to match and show as missing.
+
+## Tool 04: Search Performance Analyser
+A Python tool that compares two periods of Search Console data (previous and current). It calculates the click-through rate (CTR) for each period, merges the two tables, and works out the change in clicks and the percentage change for each page. It then flags two kinds of page as `True` or `False` columns: pages with 1000 or more impressions and a CTR below 2%, and pages that lost 20% or more of their clicks. The full comparison is saved as a CSV file.
+
+### How to run
+
+Install the required packages first (this installs pandas):
+
+```
+pip install -r requirements.txt
+```
+
+Then, from the project folder with the virtual environment active:
+
+```
+python 02-data-cleaning/tool_04_search_performance_analyser.py
+```
+
+The tool reads `datasets/sample_gsc_previous.csv` and `datasets/sample_gsc_current.csv`, and writes the comparison to `datasets/search_performance_report.csv`.
+
+### Example output
+
+```
+Page(s) with high impression and low ctr:
+        url  impressions_curr  ctr_curr  position_curr
+4  /pricing              4200      0.71           10.4
+
+Counting row with High impressions & low ctr:
+Row count: 1
+
+Page(s) losing clicks:
+         url  clicks_change  clicks_change_pct
+0          /            -30             -20.00
+1     /about            -15             -25.00
+3  /services            -30             -33.33
+4   /pricing            -10             -25.00
+File successfully saved at: datasets/search_performance_report.csv, you can find it there.
+```
+### What this tells us
+This is sample data. The `/pricing` page was shown 4200 times but has a CTR of only 0.71% at an average position of 10.4, close to the bottom of page one or the top of page two. At that position a low CTR is expected, so the first priority is to improve its ranking: check that the page matches the search intent of its queries and makes buying easy, since a pricing page is likely a revenue page. Four of the six pages lost 20% or more of their clicks, so the next step is to find out why. The impressions and CTR columns in the report show whether a page was shown less or clicked less, and the cause could be seasonality, a competitor, a Google update or a change in search intent.
+
+### Known limit
+The tool merges the two periods with the default join, so a page that appears in only one period (for example a new page, or one that disappeared from search) is left out of the comparison. Those pages are not surfaced, even though they may need attention. The thresholds (1000 impressions, 2% CTR and a 20% loss of clicks) are also fixed in the code and may need adjusting for a real site.
