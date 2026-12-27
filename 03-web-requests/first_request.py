@@ -13,11 +13,16 @@ def classify_status(code):
         return 'Unknown'
 
 urls = ["https://munyai-khuthadzo.github.io",
-        "https://munyai-khuthadzo.github.io/no-such-page"
+        "https://munyai-khuthadzo.github.io/no-such-page",
+        "http://munyai-khuthadzo.github.io"
         ]
 
 
 
 for url in urls:
     response = requests.get(url)
-    print(f"\nURL: {url}, Status_code:{response.status_code}, Result: {classify_status(response.status_code)}")
+    print("\nRequests Results:")
+    print(f"URL: {url}, Status_code:{response.status_code}, Result: {classify_status(response.status_code)}")
+    
+    for hop in response.history:
+        print(f"Redirect:{hop.status_code}, Result: {classify_status(hop.status_code)}")
