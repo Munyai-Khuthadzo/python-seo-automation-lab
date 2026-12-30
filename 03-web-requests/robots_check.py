@@ -24,8 +24,21 @@ for loc in loc_tags:
     print(f"Url:{map_url}| Status code: {map_url_response.status_code}")
     page_soup = BeautifulSoup(map_url_response.text, "html.parser")
     canonical = page_soup.find("link", attrs={"rel": "canonical"})
-
+#Canonical Tag on sitemap urls
     if canonical:
         print("Canonical url:",canonical["href"])
     else:
         print("Canonical url:","No Canonical")    
+
+
+    images = page_soup.find_all("img")
+    missing_alt = [img for img in images if img.get("alt") is None]
+    print("Images:", len(images), "| Missing alt:", len(missing_alt))
+
+    #Robot directives
+    robots = page_soup.find("meta", attrs={"name": "robots"})
+
+    if robots:
+        print("Robots meta:",robots["content"],'\n')
+    else:
+        print("Robots meta:","No robot directives found",'\n')

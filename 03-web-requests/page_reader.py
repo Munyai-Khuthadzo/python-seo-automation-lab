@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+from urllib.parse import urljoin, urlparse, urldefrag
 
 response = requests.get("https://munyai-khuthadzo.github.io")
 soup = BeautifulSoup(response.text, "html.parser")
@@ -42,3 +43,37 @@ print("\nCanonical Analysis")
 canonical = soup.find("link", attrs={"rel": "canonical"})
 print("Canonical:", canonical)
 print("Canonical url:",canonical["href"])
+
+#H2 tags
+print("\nH2 Analysis")
+H2_tags = soup.find_all("h2")
+print("Count:",len(H2_tags),)
+
+for tag in H2_tags:
+    h2_text = tag.get_text(separator=" ", strip=True)
+    print("h2 head:",h2_text)
+
+#Images Analysis
+print("\nImage analysis")
+images = soup.find_all("img")
+print("Image count:", len(images))
+
+for img in images:
+    print(img.get("src"), "| alt:", img.get("alt"))
+
+# Internal links Analysis
+print("\nInternal links Analysis")
+
+links = soup.find_all("a", href=True)
+print("Link count:", len(links))
+
+internal = set()
+
+for link in links:
+    full_url = urldefrag(urljoin(response.url, link["href"])).url
+    if urlparse(full_url).netloc == "munyai-khuthadzo.github.io":
+        internal.add(full_url)
+
+print("Unique internal URLs:", len(internal))
+for url in sorted(internal):
+    print("URL:",url)
