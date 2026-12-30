@@ -78,8 +78,10 @@ print("Unique internal URLs:", len(internal))
 for url in sorted(internal):
     print("URL:",url)
 
+#Schema Analysis
+print("\nSchema markup Analysis")
 schemas = soup.find_all("script", attrs={"type": "application/ld+json"})
-print("\nStructured data blocks:", len(schemas))
+print("Structured data blocks:", len(schemas))
 
 for schema in schemas:
     print("Schemas:",schema.string)
