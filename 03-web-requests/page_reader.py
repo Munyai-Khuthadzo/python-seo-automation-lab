@@ -77,3 +77,9 @@ for link in links:
 print("Unique internal URLs:", len(internal))
 for url in sorted(internal):
     print("URL:",url)
+
+schemas = soup.find_all("script", attrs={"type": "application/ld+json"})
+print("\nStructured data blocks:", len(schemas))
+
+for schema in schemas:
+    print("Schemas:",schema.string)
