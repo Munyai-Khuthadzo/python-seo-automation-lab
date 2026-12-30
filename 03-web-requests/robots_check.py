@@ -42,3 +42,6 @@ for loc in loc_tags:
         print("Robots meta:",robots["content"],'\n')
     else:
         print("Robots meta:","No robot directives found",'\n')
+
+
+    
