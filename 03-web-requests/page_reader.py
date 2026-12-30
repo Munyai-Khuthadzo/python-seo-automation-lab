@@ -36,3 +36,9 @@ print("H1 count:", len(h1_tags))
 for tag in h1_tags:
     heading_text = tag.get_text(separator=" ", strip=True)
     print("Heading:",heading_text)
+
+#Canonical Tag
+print("\nCanonical Analysis")
+canonical = soup.find("link", attrs={"rel": "canonical"})
+print("Canonical:", canonical)
+print("Canonical url:",canonical["href"])

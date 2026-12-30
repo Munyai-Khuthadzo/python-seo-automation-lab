@@ -22,3 +22,10 @@ for loc in loc_tags:
    
     map_url_response = requests.get(map_url)
     print(f"Url:{map_url}| Status code: {map_url_response.status_code}")
+    page_soup = BeautifulSoup(map_url_response.text, "html.parser")
+    canonical = page_soup.find("link", attrs={"rel": "canonical"})
+
+    if canonical:
+        print("Canonical url:",canonical["href"])
+    else:
+        print("Canonical url:","No Canonical")    
